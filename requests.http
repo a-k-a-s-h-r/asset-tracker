@@ -1,0 +1,113 @@
+@baseUrl = http://localhost:5080
+
+### Allowed values for the dropdowns
+GET {{baseUrl}}/lookups
+
+### List assets (page 1, 10 per page)
+GET {{baseUrl}}/assets
+
+### Smaller pages, second page
+GET {{baseUrl}}/assets?page=2&pageSize=5
+
+### Combined filters: category, location, status
+GET {{baseUrl}}/assets?category=Network&location=Toronto&status=Active
+
+### Text search on name or asset code
+GET {{baseUrl}}/assets?search=router
+
+### One asset by id
+GET {{baseUrl}}/assets/1
+
+### Asset that does not exist (404)
+GET {{baseUrl}}/assets/9999
+
+### Invalid paging (400)
+GET {{baseUrl}}/assets?page=0&pageSize=99
+
+### Create an asset (201 Created, audit entry written by "Akash")
+POST {{baseUrl}}/assets
+Content-Type: application/json
+X-User: Akash
+
+{
+  "assetCode": "AST-2001",
+  "name": "Demo Router",
+  "category": "Network",
+  "location": "Toronto",
+  "status": "Active"
+}
+
+### Same code again (409 Conflict, asset code already in use)
+POST {{baseUrl}}/assets
+Content-Type: application/json
+X-User: Akash
+
+{
+  "assetCode": "AST-2001",
+  "name": "Another Router",
+  "category": "Network",
+  "location": "Calgary",
+  "status": "Active"
+}
+
+### Invalid body (400 Bad Request)
+POST {{baseUrl}}/assets
+Content-Type: application/json
+
+{
+  "assetCode": "BAD",
+  "name": "A"
+}
+
+### Edit an asset: only the changed fields are audited (name and status here)
+PUT {{baseUrl}}/assets/1
+Content-Type: application/json
+X-User: Akash
+
+{
+  "assetCode": "AST-1001",
+  "name": "Conference Display 1",
+  "category": "Display",
+  "location": "Toronto",
+  "status": "Maintenance"
+}
+
+### Same body again: nothing changed, so no audit entry and updatedAt stays the same
+PUT {{baseUrl}}/assets/1
+Content-Type: application/json
+X-User: Akash
+
+{
+  "assetCode": "AST-1001",
+  "name": "Conference Display 1",
+  "category": "Display",
+  "location": "Toronto",
+  "status": "Maintenance"
+}
+
+### Edit using another asset's code (409 Conflict)
+PUT {{baseUrl}}/assets/1
+Content-Type: application/json
+
+{
+  "assetCode": "AST-1002",
+  "name": "Conference Display 1",
+  "category": "Display",
+  "location": "Toronto",
+  "status": "Maintenance"
+}
+
+### Edit an asset that does not exist (404)
+PUT {{baseUrl}}/assets/9999
+Content-Type: application/json
+
+{
+  "assetCode": "AST-9999",
+  "name": "Ghost",
+  "category": "Display",
+  "location": "Toronto",
+  "status": "Active"
+}
+
+### Audit history, oldest first
+GET {{baseUrl}}/assets/1/audit
