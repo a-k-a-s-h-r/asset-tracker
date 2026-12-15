@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Asset Tracker</h1>
+    <div class="topbar-actions">
+      <label for="actingAs">Acting as</label>
+      <input id="actingAs" type="text" maxlength="100" placeholder="anonymous">
+      <button id="addButton" type="button" class="primary">Add asset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="filters" aria-label="Filters">
+      <input id="searchInput" type="search" placeholder="Search name or asset code">
+      <select id="categoryFilter" aria-label="Category">
+        <option value="">All categories</option>
+      </select>
+      <select id="locationFilter" aria-label="Location">
+        <option value="">All locations</option>
+      </select>
+      <select id="statusFilter" aria-label="Status">
+        <option value="">All statuses</option>
+      </select>
+    </section>
+
+    <p id="message" class="message" role="status"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="assetRows"></tbody>
+    </table>
+
+    <nav class="pager" aria-label="Pagination">
+      <button id="prevButton" type="button">Previous</button>
+      <span id="pageInfo"></span>
+      <button id="nextButton" type="button">Next</button>
+    </nav>
+  </main>
+
+  <dialog id="assetDialog">
+    <form id="assetForm" method="dialog" novalidate>
+      <h2 id="assetDialogTitle">Add asset</h2>
+
+      <label for="assetCode">Asset code</label>
+      <input id="assetCode" name="assetCode" type="text" placeholder="AST-1001">
+      <span class="field-error" data-error-for="assetCode"></span>
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" maxlength="100">
+      <span class="field-error" data-error-for="name"></span>
+
+      <label for="category">Category</label>
+      <select id="category" name="category"></select>
+      <span class="field-error" data-error-for="category"></span>
+
+      <label for="location">Location</label>
+      <select id="location" name="location"></select>
+      <span class="field-error" data-error-for="location"></span>
+
+      <label for="status">Status</label>
+      <select id="status" name="status"></select>
+      <span class="field-error" data-error-for="status"></span>
+
+      <p class="form-error" id="formError"></p>
+
+      <div class="dialog-actions">
+        <button id="cancelButton" type="button">Cancel</button>
+        <button id="saveButton" type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog">
+    <h2 id="historyTitle">History</h2>
+    <div id="historyList"></div>
+    <div class="dialog-actions">
+      <button id="historyCloseButton" type="button">Close</button>
+    </div>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
